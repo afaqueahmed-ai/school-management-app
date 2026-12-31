@@ -20,33 +20,32 @@ Qeemat aur limits badal sakti hain: https://www.pythonanywhere.com/pricing/
 ## Steps
 
 1. https://www.pythonanywhere.com par account banayein. Username hi aap ke address mein aayega.
-2. **Files** tab mein `school_app.zip` upload karein.
-3. **Consoles** tab se **Bash** kholein aur chalayein:
+2. **Consoles** tab se **Bash** kholein aur yeh chalayein (code GitHub se aayega):
 
-       unzip school_app.zip
+       git clone https://github.com/afaqueahmed-ai/school-management-app.git school_app
        cd school_app
        python3 setup_online.py
 
    Ab admin ka mazboot password rakhein (kam az kam 10 characters). Likhte waqt nazar nahi aayega.
-4. **Web** tab > **Add a new web app** > **Manual configuration** > koi Python 3.10 ya us se naya version.
+3. **Web** tab > **Add a new web app** > **Manual configuration** > koi Python 3.10 ya us se naya version.
    (Flask ya Django na chunein.)
-5. Web tab mein **WSGI configuration file** ka link kholein, sab kuch mita kar yeh likhein aur Save karein:
+4. Web tab mein **WSGI configuration file** ka link kholein, sab kuch mita kar yeh likhein aur Save karein:
 
        import sys
        sys.path.insert(0, "/home/USERNAME/school_app")
        from wsgi import application
 
-6. Web tab mein **Force HTTPS** on karein.
-7. Upar **Reload** button dabayein, phir `https://USERNAME.pythonanywhere.com` kholein aur `admin` se login karein.
-8. **Staff** page par classes aur teachers, phir **Students** page par students aur parents add karein.
-9. Parents ko address aur un ka username/password dein. Phone par browser menu > **Add to Home screen**.
+5. Web tab mein **Force HTTPS** on karein.
+6. Upar **Reload** button dabayein, phir `https://USERNAME.pythonanywhere.com` kholein aur `admin` se login karein.
+7. **Staff** page par classes aur teachers, phir **Students** page par students aur parents add karein.
+8. Parents ko address aur un ka username/password dein. Phone par browser menu > **Add to Home screen**.
 
 ## Baad mein
 
 * **Free plan:** har mahine Web tab par expiry aage barhane wala button dabayein, warna site band ho jayegi.
 * **Backup:** Bash mein `cd school_app` phir `python3 backup.py`. `backups` folder ki file apne computer par
   download karte rahein. Is mein bachon ka data hai, is liye mehfooz jagah rakhein.
-* **App update:** nayi ZIP upload karein, `unzip -o school_app.zip` chalayein, phir **Reload**.
+* **App update:** Bash mein `cd school_app` phir `git pull`, phir Web tab mein **Reload**.
   `data` folder (aap ka record) waisa hi rehta hai.
 * **Admin password bhool gaye:** `python3 setup_online.py` dobara chalayein.
 * **Time zone:** app Pakistan time istemal karti hai. Badalna ho to `wsgi.py` mein `Asia/Karachi` badlein.
